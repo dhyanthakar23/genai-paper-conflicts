@@ -1,0 +1,1 @@
+This paper examines multi-agent debate frameworks, demonstrating how allowing models to critique each other reduces hallucinations and improves factual consistency.
