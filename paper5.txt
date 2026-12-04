@@ -1,0 +1,1 @@
+This paper investigates the trade-offs between long-context window retrieval and RAG systems, evaluating latency and information density.
