@@ -1,0 +1,1 @@
+This research explores automated prompt optimization, showing how algorithmic refinement yields more robust outputs across diverse tasks.
