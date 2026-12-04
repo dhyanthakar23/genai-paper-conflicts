@@ -1,0 +1,1 @@
+This research illustrates how combining external knowledge retrieval with dynamic model routing optimizes both operational costs and response accuracy in complex systems.
