@@ -1,0 +1,1 @@
+This study explores advanced prompting techniques to analyze and detect conflicts across scientific literature, evaluating how language models identify inconsistencies in research findings.
