@@ -21,8 +21,3 @@
   "explanation": "Paper A evaluates CoT gains against an unconstrained standard/requested baseline where models are free to emit unprompted reasoning steps, concluding that CoT benefits emerge only at ~100B scale and hurt smaller models. Paper B demonstrates that this conclusion is distorted by baseline contamination: because models vary widely in how often they reason spontaneously when asked for a direct answer alone, comparing against a forced direct-answer baseline reverses model gain rankings in ~20% of model pairs, invalidates the claim that CoT hurts small models, and alters the relationship between model scale/capability and CoT gains.",
   "validity": "Both findings are empirically valid within their respective evaluation protocols, but Paper B supersedes Paper A's general theoretical conclusion by exposing an unmeasured confounding variable (spontaneous baseline reasoning, w) in Paper A's baseline design."
 }
-
-with open("pair2.json", "w", encoding="utf-8") as f:
-    json.dump(pair2_data, f, indent=2, ensure_ascii=False)
-
-print(json.dumps(pair2_data, indent=2, ensure_ascii=False))
