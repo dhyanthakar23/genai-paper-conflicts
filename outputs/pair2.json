@@ -1,0 +1,22 @@
+{
+  "pair_id": "dhyan-pair2",
+  "domain": "computer science (natural language processing)",
+  "paper_a": {
+    "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+    "authors": "Aman Madaan, Niket Tandon, Prakhar Gupta, et al.",
+    "year": "2023",
+    "doi_or_url": "https://arxiv.org/abs/2303.17651"
+  },
+  "paper_b": {
+    "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+    "authors": "Noah Shinn, Federico Cassano, Ashwin Gopinath, et al.",
+    "year": "2023",
+    "doi_or_url": "https://arxiv.org/abs/2303.11366"
+  },
+  "conflicting_claim": "The necessity of external reinforcement versus purely intrinsic feedback for iterative improvement.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Madaan et al. demonstrate that frozen LLMs can iteratively improve outputs using solely self-generated feedback.",
+  "evidence_b": "Shinn et al. argue that verbal reinforcement and external memory buffers are necessary to prevent degradation during correction.",
+  "explanation": "The disagreement centers on whether an LLM's intrinsic generation loop is sufficient for refinement without external reinforcement.",
+  "valid_type": true
+}
