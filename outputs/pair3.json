@@ -1,0 +1,22 @@
+{
+  "pair_id": "comparison_pair_1",
+  "domain": "computer science (information retrieval & artificial intelligence)",
+  "paper_a": {
+    "title": "Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach",
+    "authors": "Zhuowan Li, Cheng Li, Mingyang Zhang, Qiaozhu Mei, Michael Bendersky",
+    "year": "2024",
+    "doi_or_url": "https://arxiv.org/abs/2407.16833"
+  },
+  "paper_b": {
+    "title": "Agri-Query: A Case Study on RAG vs. Long-Context LLMs for Cross-Lingual Technical Question Answering",
+    "authors": "Julius Gun, Timo Oksanen",
+    "year": "2026",
+    "doi_or_url": "https://arxiv.org/abs/2508.18093"
+  },
+  "conflicting_claim": "The universal superiority and cost-efficiency of long-context LLMs versus hybrid RAG architectures across varied technical and multilingual domains.",
+  "conflict_type": "empirical_disagreement",
+  "evidence_a": "Li et al. find that long-context models consistently outperform RAG in general settings, proposing routing to balance cost.",
+  "evidence_b": "Gun and Oksanen demonstrate that Hybrid RAG consistently outperforms direct long-context prompting in technical, cross-lingual scenarios.",
+  "explanation": "The disagreement highlights that while long-context models excel broadly, specialized technical and cross-lingual tasks still benefit significantly from hybrid RAG configurations.",
+  "valid_type": true
+}
