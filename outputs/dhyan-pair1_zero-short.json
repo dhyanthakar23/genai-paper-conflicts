@@ -1,7 +1,7 @@
 {
-  "pair_id": "rana-pair1",
-  "strategy": "manual_chat_draft",
-  "model": "claude (written in chat, not a qwen2.5:7b run)",
+  "pair_id": "dhyan-pair1",
+  "strategy": "zero_shot",
+  "model": "qwen2.5:7b",
   "output": {
     "conflicting_claim": "Paper A claims that chain-of-thought prompting yields performance gains only in sufficiently large language models, while Paper B suggests that conclusions about which models gain more depend on how the direct-answer baseline is built.",
     "conflict_type": "methodological_disagreement",
