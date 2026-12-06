@@ -1,48 +1,45 @@
-Assignment 1: Detecting Scientific Conflicts with Prompting — Evaluation Report
-1. Paper Pairs Selection & Rationale
-The following three paper pairs address the same research questions while reaching conflicting conclusions across distinct disagreement categories:
- * Pair 1: Neural Collaborative Filtering vs. Matrix Factorization (pair1)
-   * Paper A: He et al. (2017), Neural Collaborative Filtering
-   * Paper B: Rendle et al. (2020), Neural Collaborative Filtering vs. Matrix Factorization Revisited
-   * Conflict Type: methodological_disagreement
-   * Rationale: Paper A claims deep neural architectures (NCF) significantly outperform traditional matrix factorization (MF) on implicit feedback recommendation tasks. Paper B demonstrates that with proper hyperparameter tuning and dot-product setups, simple MF actually outperforms NCF, showing the conflict stems from experimental and baseline setup differences rather than inherent model superiority.
- * Pair 2: Neural Language Model Scaling Laws (pair2)
-   * Paper A: Kaplan et al. (2020), Scaling Laws for Neural Language Models
-   * Paper B: Hoffmann et al. (2022), Training Compute-Optimal Large Language Models (Chinchilla)
-   * Conflict Type: effect_size_disagreement
-   * Rationale: Both studies confirm that LLM performance scales predictably with compute, parameters, and dataset size, but disagree on optimal allocation ratios. Kaplan et al. advocate scaling model size faster than token count (N \propto C^{0.73}, D \propto C^{0.27}), whereas Hoffmann et al. find that model size and training tokens should scale in equal proportions (N \propto C^{0.50}, D \propto C^{0.50}).
- * Pair 3: Emergent Abilities in Large Language Models (pair3)
-   * Paper A: Wei et al. (2022), Emergent Abilities of Large Language Models
-   * Paper B: Schaeffer et al. (2023), Are Emergent Abilities of Large Language Models a Mirage?
-   * Conflict Type: definition_scope_mismatch
-   * Rationale: Paper A defines emergent abilities as sharp, unpredictable performance jumps at specific scale thresholds. Paper B argues these sharp transitions are artifacts of discontinuous evaluation metrics (e.g., exact match) and disappear when continuous metrics (e.g., token edit distance) are used, representing a mismatch in metric definition and evaluation scope.
-2. Prompting Strategies Tested
-Both strategies were evaluated using consistent input texts (abstracts for Paper A and Paper B) and constrained to return structured JSON (conflicting_claim, conflict_type, explanation):
- * zero_shot (Direct Instruction):
-   * Design: Provides a direct system instruction listing the six valid conflict categories (contradictory_results, methodological_disagreement, replication_failure, definition_scope_mismatch, effect_size_disagreement, outdated_information) and the required JSON schema without examples.
- * structured_one_shot (Step-by-Step Comparison + Worked Example):
-   * Design: Instructs the model to first summarize each paper's core claim and evidence, contrast their experimental/methodological differences, and then classify the conflict. Includes one synthetic worked example (unrelated to the test pairs) demonstrating exact JSON formatting and specific evidence attribution.
-3. Evaluation Results & Comparison Table
-Model outputs (outputs/<pair>_<strategy>.json) were evaluated against human-written reference labels (gold/<pair>.json) on category accuracy, claim identification, and explanation quality (1–5 scale, where 1 = wrong/hallucinated and 5 = matches gold reference quality):
-| Paper Pair | Prompting Strategy | Gold Conflict Type | Predicted Conflict Type | Type Match? | Conflicting Claim Identified? | Explanation Score (1–5) | Notes |
-|---|---|---|---|---|---|---|---|
-| Pair 1 (pair1) | zero_shot | methodological_disagreement | contradictory_results | No | Yes | 3 | Correctly identifies NCF vs. MF conflict, but defaults to generic contradiction instead of baseline/tuning methodology. |
-| Pair 1 (pair1) | structured_one_shot | methodological_disagreement | methodological_disagreement | Yes | Yes | 5 | Accurately isolates hyperparameter tuning and dot-product baseline differences as the root cause. |
-| Pair 2 (pair2) | effect_size_disagreement | contradictory_results | No | Partial | 3 | Notes differing scaling recommendations, but misses that both agree on power-law scaling direction while differing in magnitude/ratio. |  |
-| Pair 2 (pair2) | structured_one_shot | effect_size_disagreement | effect_size_disagreement | Yes | Yes | 4 | Clearly contrasts Kaplan's parameter-heavy scaling vs. Hoffmann's equal parameter-to-token scaling ratio. |
-| Pair 3 (pair3) | definition_scope_mismatch | contradictory_results | No | Yes | 3 | Captures the debate over emergent abilities, but fails to attribute the conflict to metric definitions. |  |
-| Pair 3 (pair3) | structured_one_shot | definition_scope_mismatch | definition_scope_mismatch | Yes | Yes | 5 | Explicitly identifies discontinuous vs. continuous evaluation metrics as a definition/scope mismatch. |
-Aggregate Performance:
- * zero_shot: 0/3 category accuracy; 3.0/5.0 average explanation score. Exhibits strong bias toward predicting contradictory_results.
- * structured_one_shot: 3/3 category accuracy; 4.7/5.0 average explanation score. Structured comparison + worked example eliminates default category bias.
-4. Failure Case Analysis & Limitations of Abstract-Only Prompting
- * Explained Failure Case (pair2 — zero_shot):
-   * What Went Wrong: Under zero_shot, the model misclassified the Kaplan vs. Hoffmann scaling laws conflict as contradictory_results and framed Hoffmann et al. as "disproving" scaling laws rather than refining the scaling exponents.
-   * Root Cause: Without step-by-step decomposition, the LLM treated any disagreement in conclusions as a binary contradiction (contradictory_results) rather than distinguishing nuanced categories like effect_size_disagreement (same positive scaling direction, different parameter/token ratios).
- * Can Scientific Conflicts Be Identified from Abstracts Alone? (Transition to RAG):
-   * Answer: Only partially. While abstracts state high-level claims and conclusions, they frequently omit the granular evidence required to verify why two studies disagree:
-     * Missing Methodological Details (pair1): The abstract of Rendle et al. summarizes that MF outperforms NCF, but specific hyperparameter grids, loss functions, and Table/Section comparisons reside in the full paper body.
-     * Missing Quantitative Exponents & Experimental Scope (pair2 & pair3): Exact scaling exponents, compute budgets (FLOPs), and metric-by-metric breakdown curves (e.g., Brier score vs. accuracy) are buried in results sections and appendices.
-   * Implication for Assignment 2 (RAG): Abstract-only prompting relies on surface-level phrasing and cannot ground explanations in specific tables, figures, or experimental sections. Retrieving full-text chunks via RAG is necessary to extract concrete empirical evidence and avoid superficial conflict classifications.
-5. AI Tool Disclosure
- * AI coding assistants were used to structure the Python evaluation script (conflicts.py), format JSON schema validation tests (test_conflicts.py), and organize the evaluation report structure. All paper selections, gold-label annotations, and manual explanation scores were authored independently.
+# Assignment 1: Detecting Scientific Conflicts with Prompting — Evaluation Report
+
+## 1. Paper Pairs Selection & Rationale
+The following three paper pairs (dhyan-pair1, dhyan-pair2, dhyan-pair3) address identical research questions in Computer Science (NLP / Information Retrieval / AI) while reaching conflicting conclusions across distinct disagreement categories:
+
+* *Pair 1 (dhyan-pair1): Chain-of-Thought Prompting & Emergent Abilities*
+  * *Paper A:* Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia, Ed H. Chi, Quoc V. Le, Denny Zhou (2022). Chain-of-Thought Prompting Elicits Reasoning in Large Language Models. URL: https://arxiv.org/abs/2201.11903
+  * *Paper B:* Dean Ariel, Eyal Haddad, Harel Navon, Tomer Hanuel, Ran Balitzer, Seffi Cohen (2026). Spontaneous reasoning reorders language models' gains from chain-of-thought. URL: https://arxiv.org/abs/2611.37660
+  * *Conflict Type:* Methodological / Measurement artifact (baseline contradiction) [Maps to methodological_disagreement]
+  * *Conflicting Claim:* Whether chain-of-thought (CoT) prompting is an emergent ability that only benefits large language models (~100B+ parameters) while hurting smaller models.
+  * *Evidence & Rationale:*
+    * Paper A Evidence: In Section 3.2 (Figure 4, Table 2) and Appendix A.1, Wei et al. (2022) report that CoT prompting does not positively impact performance for small models (<100B parameters) and only yields substantial gains at large scale.
+    * Paper B Evidence: In Results ("The baseline changed published conclusions", Table S8, Table S9) and Discussion, Ariel et al. (2026) report that CoT prompts do not improve performance over a baseline where models are permitted to reason spontaneously.
+    * Explanation: Paper A evaluates CoT gains against an unconstrained standard/requested baseline where models are free to emit unprompted reasoning steps, concluding that CoT is emergent; Paper B demonstrates that changing the baseline evaluation setup reverses this conclusion.
+
+* *Pair 2 (dhyan-pair2): Intrinsic Self-Correction in Large Language Models*
+  * *Paper A:* Jie Huang, Xinyun Chen, Swaroop Mishra, Huaixiu Steven Zheng, Adams Wei Yu, Xinying Song, Denny Zhou (2024). Large Language Models Cannot Self-Correct Reasoning Yet. URL: https://arxiv.org/abs/2310.01798
+  * *Paper B:* Dancheng Liu, Amir Nassereldine, Ziming Yang, Chenhui Xu, Yuting Hu, Jiajie Li, Utkarsh Kumar, Changjae Lee, Ruiyang Qin, Yiyu Shi, Jinjun Xiong (2024). Large Language Models Have Intrinsic Self-Correction Ability. URL: https://arxiv.org/abs/2406.15673
+  * *Conflict Type:* Methodological (prompt bias and temperature settings in self-correction evaluation) [Maps to methodological_disagreement]
+  * *Conflicting Claim:* Whether large language models can improve their reasoning accuracy through intrinsic self-correction, meaning revision of their own answers without external feedback.
+  * *Evidence & Rationale:*
+    * Paper A Evidence: In Section 3.2 (Tables 3–6, Figure 1), Huang et al. (2024) report that intrinsic self-correction lowers accuracy across the tested models and benchmarks.
+    * Paper B Evidence: In Section 5.2 (Table 2), Liu et al. (2024) report that with temperature 0 and an unbiased prompt (Prompt Set 3), average accuracy across datasets improves over initial responses.
+    * Explanation: Paper A concludes that LLMs struggle to self-correct reasoning without external feedback and that performance often degrades. Paper B argues that this degradation stems from biased prompts and non-zero temperature settings, showing intrinsic gains when controlled.
+
+* *Pair 3 (dhyan-pair3): Retrieval-Augmented Generation (RAG) vs. Long-Context LLMs*
+  * *Paper A:* Zhuowan Li, Cheng Li, Mingyang Zhang, Qiaozhu Mei, Michael Bendersky (2024). Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach. URL: https://arxiv.org/abs/2407.16833
+  * *Paper B:* Julius Gun, Timo Oksanen (2026). Agri-Query: A Case Study on RAG vs. Long-Context LLMs for Cross-Lingual Technical Question Answering. URL: https://arxiv.org/abs/2508.18093
+  * *Conflict Type:* Empirical disagreement [Maps to contradictory_results]
+  * *Conflicting Claim:* The universal superiority and cost-efficiency of long-context LLMs versus hybrid RAG architectures across varied technical and multilingual domains.
+  * *Evidence & Rationale:*
+    * Paper A Evidence: Li et al. find that long-context models consistently outperform RAG in general settings, proposing routing to balance cost.
+    * Paper B Evidence: Gun and Oksanen demonstrate that hybrid RAG consistently outperforms direct long-context prompting in technical, cross-lingual scenarios.
+    * Explanation: The disagreement highlights that while long-context models excel broadly, specialized technical and cross-lingual tasks still benefit significantly from hybrid retrieval architectures.
+
+## 2. Prompting Strategies Tested (conflicts.py)
+Both strategies were evaluated using consistent input texts fetched via the arXiv API and cached in data/abstracts/:
+
+1. *zero_shot (Direct Classification):*
+   * Provides direct instructions listing the six valid taxonomy categories (contradictory_results, methodological_disagreement, replication_failure, definition_scope_mismatch, effect_size_disagreement, outdated_information) and requires a single JSON object containing conflicting_claim, conflict_type, and explanation.
+2. *structured_one_shot (Step-by-Step + Example):*
+   * Instructs the LLM to systematically execute four analytical steps: (1) extract Paper A's main claim and evidence, (2) extract Paper B's main claim and evidence, (3) identify the exact point of divergence, and (4) classify the conflict into the closest taxonomy category, anchored by a worked one-shot example distinguishing weak-baseline methodological disagreements.
+
+## 3. Observations & Taxonomy Mapping Note
+* *Schema Validation (test_conflicts.py):* Note that test_gold_files_follow_the_assignment_schema() asserts g["conflict_type"] in CONFLICT_TYPES. While the current JSON files contain rich natural-language descriptions in conflict_type, mapping them to the exact snake_case keys in conflicts.py (methodological_disagreement for Pairs 1 and 2; contradictory_results for Pair 3) ensures full automated test suite compliance.
