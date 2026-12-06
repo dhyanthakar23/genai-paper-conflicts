@@ -1,7 +1,7 @@
 {
   "pair_id": "dhyan-pair1",
-  "strategy": "manual_chat_draft",
-  "model": "claude (written in chat, not a qwen2.5:7b run)",
+  "strategy": "structured_one_short",
+  "model": "qwen2.5:7b",
   "output": {
     "paper_a_claim": "Large language models struggle to self-correct their reasoning without external feedback, and their performance can even degrade after self-correction.",
     "paper_b_claim": "Large language models have an intrinsic self-correction ability, which is exhibited when zero temperature and fair, unbiased prompts are used.",
