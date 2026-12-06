@@ -1,3 +1,5 @@
+import ssl
+ssl._create_default_https_context = ssl._create_unverified_context
 """Assignment 1: ask an LLM to find the conflict between two papers, with two prompting strategies.
 
 Run:  python conflicts.py            (all pairs, both strategies)
