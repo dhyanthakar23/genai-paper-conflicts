@@ -8,7 +8,7 @@ Engineering with Generative AI, WS 2026/27. This repository is used for all thre
 |---|---|
 | `gold/dhyan-pair1.json` … `dhyan-pair3.json` | My reference answers (gold labels), one per paper pair |
 | `conflicts.py` | Sends both abstracts of each pair to an LLM with two prompting strategies and saves the JSON answers |
-| `data/abstracts/` | The abstracts, downloaded once from the arXiv API and cached, so every run uses the same text |
+| `data/` | The abstracts, downloaded once from the arXiv API and cached, so every run uses the same text |
 | `outputs/` | Model answers, one file per pair and strategy (`<pair>__<strategy>.json`) |
 | `test_conflicts.py` | Small tests for output parsing and the gold-label schema |
 | Report | The report is submitted separately via OLAT |
@@ -44,7 +44,7 @@ $env:LLM_API_KEY = "<your key>"
 python conflicts.py
 ```
 
-The outputs in this repository were produced locally with Ollama 0.40.19 and `qwen2.5:7b` (`ollama pull qwen2.5:7b`, then `LLM_BASE_URL=http://localhost:11434/v1`, `LLM_MODEL=qwen2.5:7b`, no key); the run took 7 minutes on a laptop CPU. 
+The outputs in this repository were produced locally with Ollama 0.40.19 and `qwen2.5:7b` (`ollama pull qwen2.5:7b`, then `LLM_BASE_URL=http://localhost:11434/v1`, `LLM_MODEL=qwen2.5:7b`, no key); the run took 7 minutes on a laptop CPU.
 
 This writes six files to `outputs/` (3 pairs × 2 strategies) and prints a table comparing the predicted conflict type with the gold label. Temperature is 0, so reruns give the same or nearly the same answers.
 
