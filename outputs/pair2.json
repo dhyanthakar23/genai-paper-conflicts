@@ -1,23 +1,21 @@
- "pair_id": "dhyan-pair2",
+{
+  "pair_id": "dhyan-pair2",
   "domain": "Computer Science (Natural Language Processing / Large Language Models)",
   "paper_a": {
-    "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
-    "authors": "Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia, Ed H. Chi, Quoc V. Le, Denny Zhou",
-    "year": "2022",
-    "doi_or_url": "https://arxiv.org/abs/2201.11903"
+    "title": "Large Language Models Cannot Self-Correct Reasoning Yet",
+    "authors": "Jie Huang, Xinyun Chen, Swaroop Mishra, Huaixiu Steven Zheng, Adams Wei Yu, Xinying Song, Denny Zhou",
+    "year": "2024",
+    "doi_or_url": "https://arxiv.org/abs/2310.01798"
   },
   "paper_b": {
-    "title": "Spontaneous reasoning reorders language models' gains from chain-of-thought",
-    "authors": "Dean Ariel, Eyal Hadad, Harel Navon, Tomer Hamuel, Ran Balicer, Seffi Cohen",
-    "year": "2026",
-    "doi_or_url": "https://arxiv.org/abs/2611.37660"
+    "title": "Large Language Models Have Intrinsic Self-Correction Ability",
+    "authors": "Dancheng Liu, Amir Nassereldine, Ziming Yang, Chenhui Xu, Yuting Hu, Jiajie Li, Utkarsh Kumar, Changjae Lee, Ruiyang Qin, Yiyu Shi, Jinjun Xiong",
+    "year": "2024",
+    "doi_or_url": "https://arxiv.org/abs/2406.15673"
   },
-  "conflicting_claim": "Whether chain-of-thought (CoT) prompting is an emergent ability that only benefits large language models (~100B+ parameters) while hurting smaller models, and whether CoT gain consistently rises with model scale/capability.",
-  "conflict_type": "Methodological / Measurement Artifact (Baseline Contradiction)",
-  "evidence": {
-    "paper_a_evidence": "In Section 3.2 (Figure 4, Table 2) and Appendix A.1, Wei et al. (2022) report that CoT prompting does not positively impact performance for small models (<10B parameters), often yielding lower accuracy than standard prompting, and only yields substantial gains at ~100B parameters (e.g., PaLM 540B on GSM8K rises from 17.9% to 56.9%, while PaLM 8B drops from 4.9% to 4.1%).",
-    "paper_b_evidence": "In Results ('The baseline changed published conclusions', Table S8, Table S9) and Discussion, Ariel et al. (2026) re-test Wei et al.'s claims across 29 open-weight models up to 35B parameters and 6 larger models. They show that the 'requested baseline' (asking for the answer alone without stopping generation) is contaminated by spontaneous unprompted reasoning (w = 32-43% on average), shrinking measured CoT gains unevenly. Under a 'forced baseline' (prefilling and truncating at 16 tokens), smaller models show large positive CoT gains (smallest model loses in only 0-3 of 8 size ladders; GSM8K slope of CoT gain vs. capability flips from -0.320 under requested baseline to +0.343 under forced baseline; CoT gain rises with size in only 3-4 of 8 ladders on GSM8K and MATH-500 under the forced baseline)."
-  },
-  "explanation": "Paper A evaluates CoT gains against an unconstrained standard/requested baseline where models are free to emit unprompted reasoning steps, concluding that CoT benefits emerge only at ~100B scale and hurt smaller models. Paper B demonstrates that this conclusion is distorted by baseline contamination: because models vary widely in how often they reason spontaneously when asked for a direct answer alone, comparing against a forced direct-answer baseline reverses model gain rankings in ~20% of model pairs, invalidates the claim that CoT hurts small models, and alters the relationship between model scale/capability and CoT gains.",
-  "validity": "Both findings are empirically valid within their respective evaluation protocols, but Paper B supersedes Paper A's general theoretical conclusion by exposing an unmeasured confounding variable (spontaneous baseline reasoning, w) in Paper A's baseline design."
+  "conflicting_claim": "Whether large language models can improve their reasoning accuracy through intrinsic self-correction, meaning revision of their own answers without external feedback or oracle labels.",
+  "conflict_type": "Methodological (Prompt bias and temperature settings in self-correction evaluation)",
+  "evidence_a": "In Section 3.2 (Tables 3-6, Figure 1), Huang et al. (2024) report that intrinsic self-correction lowers accuracy across the tested models and benchmarks. For GPT-3.5, accuracy after two rounds falls from 75.9% to 74.7% on GSM8K, from 75.8% to 41.8% on CommonSenseQA, and from 26.0% to 25.0% on HotpotQA. For GPT-4, it falls from 95.5% to 89.0%, from 82.0% to 80.0%, and from 49.0% to 43.0%, respectively. Declines also appear for GPT-4-Turbo and Llama-2 at temperature 0 with different feedback prompts (Tables 4-6). Improvements appear when oracle labels guide the process (Table 2).",
+  "paper_b_evidence": "In Section 5.2 (Table 2), Liu et al. (2024) report that with temperature 0 and an unbiased prompt (Prompt Set 3), average accuracy across datasets rises after self-correction from 74.84% to 75.93% for GPT-3.5, from 89.09% to 89.65% for GPT-4, from 55.15% to 56.06% for Mistral, and from 73.79% to 74.76% for Llama-3.1. With the prompt set of Huang et al. (Prompt Set 1), the averages for GPT-3.5, GPT-4 and Llama-3.1 fall to 69.07%, 80.52% and 62.10%, while Mistral rises to 55.97%. Section 4 (Figure 2, Tables 4-7) further reports that higher temperature reduces self-correction gains, mainly for GPT-3.5.",
+  "explanation": "Paper A concludes that LLMs struggle to self-correct reasoning without external feedback and that performance often degrades. Paper B argues that this degradation is largely due to prompts that push the model to change its answer, such as asking it to find problems, and to non-zero temperature. Using neutral verification prompts at temperature 0, Paper B finds mostly small accuracy gains and concludes that intrinsic self-correction ability exists. The two studies also differ in some model versions, benchmarks and experimental settings, so the results are not a strict like-for-like replication."
 }
