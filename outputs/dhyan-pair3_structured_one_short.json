@@ -1,0 +1,19 @@
+{
+  "pair_id": "dhyan-pair2",
+  "strategy": "structured_one_short",
+  "model": "qwen2.5:7b",
+  "output": {
+    "paper_a_claim": "When sufficiently resourced, long-context LLMs consistently outperform RAG in average performance, although RAG remains much cheaper.",
+    "paper_b_claim": "On a technical question answering task using an agricultural machine manual, Hybrid RAG consistently outperforms direct long-context prompting.",
+    "differences": [
+      "Paper A evaluates nine datasets from LongBench and ∞Bench, while Paper B uses 108 questions on one agricultural manual in English, French and German, half of them unanswerable.",
+      "Paper A evaluates Gemini-1.5-Pro, GPT-4O and GPT-3.5-Turbo, while Paper B compares nine long-context LLMs, mostly openly available models along with Gemini 2.5 Flash.",
+      "Paper A uses the dense retrievers Contriever and Dragon with 300-word chunks and a default top 5, while Paper B tests keyword, semantic and hybrid retrieval with 200-token chunks, a 100-token overlap and the top 3 chunks.",
+      "Paper A scores answers against ground truth using F1, accuracy or ROUGE depending on the task, while Paper B uses LLM judges, with different judge models for the RAG and long-context experiments."
+    ],
+    "conflicting_claim": "Whether retrieval-augmented generation or direct long-context prompting gives better performance when LLMs answer questions over long documents.",
+    "conflict_type": "methodological_disagreement",
+    "explanation": "Paper A finds that long-context prompting generally performs better, while Paper B finds that Hybrid RAG performs better on its manual. The papers differ in datasets, models, retrieval setup and evaluation, so the results are not directly comparable. Paper A also notes that RAG beats long-context prompting for GPT-3.5-Turbo on its two longest datasets, and Paper B cautions that its findings may not generalize beyond its manual and configuration.",
+    "valid_type": true
+  }
+}
