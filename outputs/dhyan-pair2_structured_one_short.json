@@ -1,0 +1,19 @@
+{
+  "pair_id": "dhyan-pair2",
+  "strategy": "structured_one_shot",
+  "model": "qwen2.5:7b",
+  "output": {
+    "paper_a_claim": "Without oracle labels or other external feedback, current large language models generally fail to improve their reasoning through self-correction and often become less accurate.",
+    "paper_b_claim": "Large language models can correct themselves intrinsically, provided that the temperature is zero and the self-correction prompts do not push the model to change or keep its answer.",
+    "differences": [
+      "Paper A attributes earlier reported gains to oracle labels, unfair baselines and weak initial prompts, while Paper B attributes reported failures largely to biased prompts and non-zero temperature.",
+      "Paper A explains the drop by arguing that feedback prompts can bias a model away from its best initial response, while Paper B argues that self-correction adds useful context in a way similar to chain-of-thought and self-verification.",
+      "On CommonSenseQA with GPT-3.5, Paper A reports a fall from 75.8 to 38.1 after one round of self-correction, while Paper B reports a change from 75.92 to 76.00 with its fair prompt set.",
+      "Paper A also compares multi-agent debate with self-consistency and examines prompt design in constrained generation, while Paper B studies the effects of temperature, decision-rationale order and model size."
+    ],
+    "conflicting_claim": "Whether a large language model has the ability to improve its own reasoning answers when it receives no external feedback.",
+    "conflict_type": "methodological_disagreement",
+    "explanation": "The two papers reach opposing conclusions mainly under different experimental conditions. Paper B shows that its more neutral prompts avoid much of the accuracy loss seen with prompts that ask the model to find problems. However, several of its gains are small, error bars are not reported, and several model versions differ from those in Paper A, so the results do not fully overturn Paper A's findings.",
+    "valid_type": true
+  }
+}
